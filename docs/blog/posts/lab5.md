@@ -33,7 +33,7 @@ categories:
 ```c
 #include <stdio.h>
 
-int main(void) {
+int main() {
     float x, y;
     scanf("%f", &x);
 
@@ -78,7 +78,7 @@ int main(void) {
 ```c
 #include <stdio.h>
 
-int main(void) {
+int main() {
     for (int a = 5; a <= 8; a++) {
         for (int b = 5; b <= 8; b++) {
             for (int c = 5; c <= 8; c++) {
@@ -113,7 +113,7 @@ int main(void) {
 ```c
 #include <stdio.h>
 
-int main(void) {
+int main() {
     int first = 1;
 
     for (int n = 100; n <= 999; n++) {
@@ -155,7 +155,7 @@ int main(void) {
 ```c
 #include <stdio.h>
 
-int main(void) {
+int main() {
     int first = 1;
 
     for (int n = 10; n < 10000; n++) {
@@ -213,7 +213,7 @@ int main(void) {
 ```c
 #include <stdio.h>
 
-int main(void) {
+int main() {
     int x, y;
     scanf("%d %d", &x, &y);
 
@@ -247,7 +247,7 @@ int main(void) {
 ```c
 #include <stdio.h>
 
-int main(void) {
+int main() {
     int n, i;
     double sum, sign;
 
@@ -308,7 +308,7 @@ int main(void) {
 ```c
 #include <stdio.h>
 
-int main(void) {
+int main() {
     int ch = getchar();
 
     while (ch != '0' && ch != EOF) {
@@ -347,7 +347,7 @@ int main(void) {
 ```c
 #include <stdio.h>
 
-int main(void) {
+int main() {
     int x, y = 0;
     scanf("%d", &x);
 

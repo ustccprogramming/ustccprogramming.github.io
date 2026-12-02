@@ -52,7 +52,7 @@ struct Time adjustTime(struct Time t, int offset) {
     return t;
 }
 
-int main(void) {
+int main() {
     struct Time initial;
     int offset;
 
@@ -106,7 +106,7 @@ long long lcm(long long a, long long b) {
     return a / gcd(a, b) * b;
 }
 
-int main(void) {
+int main() {
     long long a, b;
     scanf("%lld %lld", &a, &b);
 
@@ -159,7 +159,7 @@ double func_sum(int x, int n) {
     return sum;
 }
 
-int main(void) {
+int main() {
     int x, n;
     scanf("%d %d", &x, &n);
 
@@ -181,7 +181,7 @@ int main(void) {
 
 #### 思路
 
-用 `(int)num` 得到整数部分，原数减去它得到小数部分。整数部分从最高位开始取数字，每个数字加上 `'0'` 就得到对应字符。小数部分先取绝对值，再换算成整数个百万分之一，依次写入六个字符。转回数值时，用 `字符 - '0'` 恢复数字，按十进制逐位累加。
+用 `(int)num` 得到整数部分，原数减去它后加上很小的 `1e-7`，得到用于后续转换的小数部分。整数部分从最高位开始取数字，每个数字加上 `'0'` 就得到对应字符。小数部分先取绝对值，再换算成整数个百万分之一，依次写入六个字符。转回数值时，用 `字符 - '0'` 恢复数字，按十进制逐位累加。
 
 #### 参考代码
 
@@ -190,7 +190,7 @@ int main(void) {
 
 void splitFloat(double num, char intPart[], char floatPart[]) {
     int whole = (int)num;
-    double fraction = num - whole;
+    double fraction = num - whole + 1e-7;
     int i = 0;
 
     if (whole < 0) {
@@ -254,7 +254,7 @@ double char2float(char s[]) {
     return sign * value / 1000000.0;
 }
 
-int main(void) {
+int main() {
     double num;
     char intPart[6], floatPart[10];
     scanf("%lf", &num);
@@ -267,8 +267,8 @@ int main(void) {
 
 #### 点评与易错点
 
-- 输入 `-0.004321` 时，整数部分是 `0`，小数部分保留负号。只有在 `fraction < 0.0` 时才写入负号，因此负整数的小数部分输出 `0.000000`。
-- 输入至多六位小数。乘上 `1000000.0` 后用 `+ 0.5` 再截断，可得到最接近的整数位，避免很小的浮点误差让末位少 `1`。
+- 二进制浮点数只能近似表示许多十进制小数，`num - whole` 的结果可能略小于理论值。`+ 1e-7` 给差值一个很小的向上偏移，相当于第六位小数单位的十分之一。正数的小数部分会略增，负数的小数部分会稍微靠近零。题目保证输入至多六位小数，取绝对值后乘 `1000000.0`，再用 `+ 0.5` 后截断，仍能取回原来的六位数字。
+- 输入 `-0.004321` 时，整数部分是 `0`，小数部分保留负号。整数输入的差值原本为零，加上 `1e-7` 后，换算出的六位数字仍全为 `0`，所以小数部分输出 `0.000000`。
 - 最长的整数部分字符串形如 `-9999`，最长的小数部分字符串形如 `-0.123456`。两个数组都要为 `\0` 留一个位置。
 
 ### 5. 删除字符
@@ -310,7 +310,7 @@ void deleteCharInString(char s[], char target) {
     s[write] = '\0';
 }
 
-int main(void) {
+int main() {
     char s[1003];
     getString(s, 1003);
 
@@ -375,7 +375,7 @@ int strCopy(char t[], char s[], int pos, int len) {
     return 1;
 }
 
-int main(void) {
+int main() {
     char s[1003], t[1001];
     int pos, len;
     getString(s, 1003);
@@ -463,7 +463,7 @@ void printResults(struct Candidate candidates[], int n) {
     }
 }
 
-int main(void) {
+int main() {
     struct Candidate candidates[100];
     int n, command;
     scanf("%d", &n);
@@ -533,7 +533,7 @@ int containsPattern(char text[], char pattern[]) {
     return 0;
 }
 
-int main(void) {
+int main() {
     char text[1003], pattern[1003];
     getString(text, 1003);
     getString(pattern, 1003);
